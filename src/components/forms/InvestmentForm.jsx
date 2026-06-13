@@ -4,20 +4,21 @@ import {
 } from "@mui/material";
 
 export default function InvestmentForm({
-
     register
-
 }) {
 
     return (
 
         <Stack
             spacing={2}
-            sx={{ mt: 1 }}
+            sx={{
+                mt: 2
+            }}
         >
 
             <TextField
                 label="Investment Name"
+                fullWidth
                 {...register(
                     "investmentName"
                 )}
@@ -25,6 +26,7 @@ export default function InvestmentForm({
 
             <TextField
                 label="Investment Type"
+                fullWidth
                 {...register(
                     "investmentType"
                 )}
@@ -33,6 +35,7 @@ export default function InvestmentForm({
             <TextField
                 label="Current Value"
                 type="number"
+                fullWidth
                 {...register(
                     "currentValue"
                 )}
@@ -41,6 +44,7 @@ export default function InvestmentForm({
             <TextField
                 label="Investment Date"
                 type="date"
+                fullWidth
                 InputLabelProps={{
                     shrink: true
                 }}
@@ -50,6 +54,5 @@ export default function InvestmentForm({
             />
 
         </Stack>
-
     );
 }

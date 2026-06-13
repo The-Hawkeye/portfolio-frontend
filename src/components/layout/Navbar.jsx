@@ -1,10 +1,47 @@
 import {
     AppBar,
     Toolbar,
-    Typography
+    Typography,
+    Button,
+    Box
 } from "@mui/material";
 
+import {
+    useNavigate
+} from "react-router-dom";
+
+import {
+    logoutApi
+} from "../../api/authApi";
+
+import {
+    useAuth
+} from "../../auth/useAuth";
+
 export default function Navbar() {
+
+    const navigate =
+        useNavigate();
+
+    const {
+        logout
+    } = useAuth();
+
+    async function handleLogout() {
+
+        try {
+
+            await logoutApi();
+
+        } finally {
+
+            logout();
+
+            navigate(
+                "/login"
+            );
+        }
+    }
 
     return (
 
@@ -19,8 +56,24 @@ export default function Navbar() {
                 <Typography
                     variant="h6"
                 >
-                    Portfolio Management
+                    WealthTracker
                 </Typography>
+
+                <Box
+                    sx={{
+                        flexGrow: 1
+                    }}
+                />
+
+                <Button
+                    color="error"
+                    variant="outlined"
+                    onClick={
+                        handleLogout
+                    }
+                >
+                    Logout
+                </Button>
 
             </Toolbar>
 

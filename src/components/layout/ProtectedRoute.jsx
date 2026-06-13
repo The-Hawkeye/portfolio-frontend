@@ -6,17 +6,24 @@ import {
     useAuth
 } from "../../auth/useAuth";
 
-export default function ProtectedRoute(
-    { children }
-) {
+import Loader
+from "../common/Loader";
+
+export default function ProtectedRoute({
+    children
+}) {
 
     const {
-        authenticated
+        authenticated,
+        initialized
     } = useAuth();
 
-    if (
-        !authenticated
-    ) {
+    if (!initialized) {
+
+        return <Loader />;
+    }
+
+    if (!authenticated) {
 
         return (
             <Navigate

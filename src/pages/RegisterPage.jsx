@@ -1,8 +1,13 @@
 import {
     Box,
     Paper,
-    Typography
+    Typography,
+    Link
 } from "@mui/material";
+
+import {
+    useState
+} from "react";
 
 import {
     useNavigate
@@ -12,12 +17,11 @@ import {
     toast
 } from "react-toastify";
 
-import {
-    useState
-} from "react";
-
 import RegisterForm
-from "../components/forms/RegisterForm";
+    from "../components/forms/RegisterForm";
+
+import HeroSection
+    from "../components/common/HeroSection";
 
 import {
     registerApi
@@ -33,78 +37,130 @@ export default function RegisterPage() {
         setLoading
     ] = useState(false);
 
-    const handleRegister =
-        async request => {
+    async function handleRegister(
+        request
+    ) {
 
-            try {
+        try {
 
-                setLoading(true);
+            setLoading(true);
 
-                await registerApi(
-                    request
-                );
+            await registerApi(
+                request
+            );
 
-                toast.success(
-                    "Registration successful"
-                );
+            toast.success(
+                "Registration Successful"
+            );
 
-                navigate(
-                    "/login"
-                );
+            navigate(
+                "/login"
+            );
 
-            } catch {
+        } catch {
 
-                toast.error(
-                    "Registration failed"
-                );
+            toast.error(
+                "Registration Failed"
+            );
 
-            } finally {
+        } finally {
 
-                setLoading(
-                    false
-                );
-            }
-        };
+            setLoading(false);
+        }
+    }
 
     return (
 
         <Box
             sx={{
-                height:
-                    "100vh",
-                display:
-                    "flex",
-                justifyContent:
-                    "center",
-                alignItems:
-                    "center"
+                display: "flex",
+                height: "100vh"
             }}
         >
 
-            <Paper
+            <HeroSection />
+
+            <Box
                 sx={{
-                    p: 4,
-                    width: 500
+                    flex: 1,
+
+                    display: "flex",
+
+                    justifyContent:
+                        "center",
+
+                    alignItems:
+                        "center",
+
+                    backgroundColor:
+                        "#ffffff"
                 }}
             >
 
-                <Typography
-                    variant="h5"
-                    gutterBottom
+                <Paper
+                    elevation={0}
+                    sx={{
+                        width: 500,
+                        padding: 4
+                    }}
                 >
-                    Register
-                </Typography>
 
-                <RegisterForm
-                    onSubmit={
-                        handleRegister
-                    }
-                    loading={
-                        loading
-                    }
-                />
+                    <Typography
+                        variant="h4"
+                        fontWeight={700}
+                        gutterBottom
+                    >
+                        Create Account
+                    </Typography>
 
-            </Paper>
+                    <Typography
+                        color="text.secondary"
+                        sx={{
+                            mb: 4
+                        }}
+                    >
+                        Start tracking your
+                        portfolio today
+                    </Typography>
+
+                    <RegisterForm
+                        onSubmit={
+                            handleRegister
+                        }
+                        loading={
+                            loading
+                        }
+                    />
+
+                    <Typography
+                        sx={{
+                            mt: 3,
+                            textAlign:
+                                "center"
+                        }}
+                    >
+                        Already have an account?
+
+                        <Link
+                            component="button"
+                            underline="hover"
+                            sx={{
+                                ml: 1
+                            }}
+                            onClick={() =>
+                                navigate(
+                                    "/login"
+                                )
+                            }
+                        >
+                            Login
+                        </Link>
+
+                    </Typography>
+
+                </Paper>
+
+            </Box>
 
         </Box>
     );

@@ -18,6 +18,15 @@ from "../pages/AssetPage";
 import InvestmentPage
 from "../pages/InvestmentPage";
 
+import TrendsPage
+from "../pages/TrendsPage";
+
+import DebtPage
+from "../pages/DebtPage";
+
+import InsurancePage
+from "../pages/InsurancePage";
+
 export default function AppRoutes() {
 
     return (
@@ -59,6 +68,33 @@ export default function AppRoutes() {
                          <InvestmentPage />
                     </ProtectedRoute>
                  }
+            />
+
+            <Route
+                path="/trends"
+                element={
+                    <ProtectedRoute>
+                        <TrendsPage />
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route
+                path="/debts"
+                element={
+                    <ProtectedRoute>
+                        <DebtPage />
+                    </ProtectedRoute>
+            }
+            />
+
+            <Route
+                path="/insurance"
+                element={
+                    <ProtectedRoute>
+                        <InsurancePage />
+                    </ProtectedRoute>
+                }
             />
 
         </Routes>

@@ -1,11 +1,9 @@
 import {
-
     Dialog,
-    DialogActions,
-    DialogContent,
     DialogTitle,
+    DialogContent,
+    DialogActions,
     Button
-
 } from "@mui/material";
 
 export default function FormDialog({

@@ -1,7 +1,8 @@
 import {
     Box,
     Paper,
-    Typography
+    Typography,
+    Link
 } from "@mui/material";
 
 import {
@@ -17,7 +18,10 @@ import {
 } from "react-toastify";
 
 import LoginForm
-from "../components/forms/LoginForm";
+    from "../components/forms/LoginForm";
+
+import HeroSection
+    from "../components/common/HeroSection";
 
 import {
     loginApi
@@ -41,83 +45,132 @@ export default function LoginPage() {
         setLoading
     ] = useState(false);
 
-    const handleLogin =
-        async request => {
+    async function handleLogin(
+        request
+    ) {
 
-            try {
+        try {
 
-                setLoading(true);
+            setLoading(true);
 
-                const response =
-                    await loginApi(
-                        request
-                    );
-
-                login(
-                    response
-                        .data
-                        .accessToken
+            const response =
+                await loginApi(
+                    request
                 );
 
-                toast.success(
-                    "Login successful"
-                );
+            login(
+                response.data.accessToken
+            );
 
-                navigate("/");
+            toast.success(
+                "Login Successful"
+            );
 
-            } catch {
+            navigate("/");
 
-                toast.error(
-                    "Invalid credentials"
-                );
+        } catch {
 
-            } finally {
+            toast.error(
+                "Invalid Credentials"
+            );
 
-                setLoading(
-                    false
-                );
-            }
-        };
+        } finally {
+
+            setLoading(false);
+        }
+    }
 
     return (
 
         <Box
             sx={{
-                height:
-                    "100vh",
-                display:
-                    "flex",
-                justifyContent:
-                    "center",
-                alignItems:
-                    "center"
+                display: "flex",
+                height: "100vh"
             }}
         >
 
-            <Paper
+            <HeroSection />
+
+            <Box
                 sx={{
-                    p: 4,
-                    width: 400
+                    flex: 1,
+
+                    display: "flex",
+
+                    justifyContent:
+                        "center",
+
+                    alignItems:
+                        "center",
+
+                    backgroundColor:
+                        "#ffffff"
                 }}
             >
 
-                <Typography
-                    variant="h5"
-                    gutterBottom
+                <Paper
+                    elevation={0}
+                    sx={{
+                        width: 420,
+                        padding: 4
+                    }}
                 >
-                    Login
-                </Typography>
 
-                <LoginForm
-                    onSubmit={
-                        handleLogin
-                    }
-                    loading={
-                        loading
-                    }
-                />
+                    <Typography
+                        variant="h4"
+                        fontWeight={700}
+                        gutterBottom
+                    >
+                        Welcome Back
+                    </Typography>
 
-            </Paper>
+                    <Typography
+                        color="text.secondary"
+                        sx={{
+                            mb: 4
+                        }}
+                    >
+                        Sign in to continue
+                    </Typography>
+
+                    <LoginForm
+                        onSubmit={
+                            handleLogin
+                        }
+                        loading={
+                            loading
+                        }
+                    />
+
+                    <Typography
+                        sx={{
+                            mt: 3,
+                            textAlign:
+                                "center"
+                        }}
+                    >
+                        Don't have an account?
+
+                        <Link
+                            component="button"
+                            underline="hover"
+                            sx={{
+                                ml: 1
+                            }}
+                            onClick={() =>
+                                navigate(
+                                    "/register"
+                                )
+                            }
+                        >
+                            Register
+                        </Link>
+
+                    </Typography>
+
+                </Paper>
+
+            </Box>
 
         </Box>
     );

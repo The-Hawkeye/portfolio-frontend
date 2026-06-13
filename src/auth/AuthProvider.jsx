@@ -5,10 +5,13 @@ import {
 } from "react";
 
 import {
-    getAccessToken,
     setAccessToken,
     clearAccessToken
 } from "./tokenStorage";
+
+import {
+    refreshTokenApi
+} from "../api/authApi";
 
 export const AuthContext =
     createContext(null);
@@ -22,36 +25,64 @@ export function AuthProvider({
         setAuthenticated
     ] = useState(false);
 
+    const [
+        initialized,
+        setInitialized
+    ] = useState(false);
+
     useEffect(() => {
 
-        const token =
-            getAccessToken();
-
-        setAuthenticated(
-            !!token
-        );
+        bootstrap();
 
     }, []);
 
-    const login = token => {
+    async function bootstrap() {
 
-        setAccessToken(token);
+        try {
 
-        setAuthenticated(true);
-    };
+            const response =
+                await refreshTokenApi();
 
-    const logout = () => {
+            setAccessToken(
+                response.data.accessToken
+            );
 
-        clearAccessToken();
+            setAuthenticated(true);
 
-        setAuthenticated(false);
-    };
+        } catch {
+
+            clearAccessToken();
+
+            setAuthenticated(false);
+
+        } finally {
+
+            setInitialized(true);
+        }
+    }
+
+    const login =
+        token => {
+
+            setAccessToken(token);
+
+            setAuthenticated(true);
+        };
+
+    const logout =
+        () => {
+
+            clearAccessToken();
+
+            setAuthenticated(false);
+        };
 
     return (
 
         <AuthContext.Provider
             value={{
                 authenticated,
+                initialized,
                 login,
                 logout
             }}

@@ -5,77 +5,96 @@ import {
 } from "@mui/material";
 
 import {
-    useEffect,
     useState
 } from "react";
 
+import {
+    useForm
+} from "react-hook-form";
+
 import AppLayout
-from "../components/layout/AppLayout";
+    from "../components/layout/AppLayout";
 
 import DataTable
-from "../components/common/DataTable";
+    from "../components/common/DataTable";
+
+import FormDialog
+    from "../components/common/FormDialog";
+
+import InvestmentForm
+    from "../components/forms/InvestmentForm";
 
 import {
-    getInvestments
-} from "../api/investmentApi";
+    investmentMock
+} from "../mock/investmentMock";
 
 export default function InvestmentPage() {
 
     const [
         investments,
         setInvestments
-    ] = useState([]);
+    ] = useState(
+        investmentMock
+    );
 
-    useEffect(() => {
+    const [
+        open,
+        setOpen
+    ] = useState(false);
 
-        loadInvestments();
-
-    }, []);
-
-    async function loadInvestments() {
-
-        const response =
-            await getInvestments();
-
-        setInvestments(
-            response.data
-        );
-    }
+    const {
+        register,
+        handleSubmit,
+        reset
+    } = useForm();
 
     const columns = [
 
         {
-            field:
-                "investmentName",
-
-            headerName:
-                "Name"
+            field: "investmentName",
+            headerName: "Investment Name"
         },
 
         {
-            field:
-                "investmentType",
-
-            headerName:
-                "Type"
+            field: "investmentType",
+            headerName: "Investment Type"
         },
 
         {
-            field:
-                "currentValue",
-
-            headerName:
-                "Value"
+            field: "currentValue",
+            headerName: "Current Value"
         },
 
         {
-            field:
-                "investmentDate",
-
-            headerName:
-                "Investment Date"
+            field: "investmentDate",
+            headerName: "Investment Date"
         }
     ];
+
+    function handleCreate(
+        data
+    ) {
+
+        const newInvestment = {
+
+            id: Date.now(),
+
+            ...data
+        };
+
+        setInvestments(
+            previous => [
+
+                ...previous,
+
+                newInvestment
+            ]
+        );
+
+        reset();
+
+        setOpen(false);
+    }
 
     return (
 
@@ -86,6 +105,8 @@ export default function InvestmentPage() {
                     display: "flex",
                     justifyContent:
                         "space-between",
+                    alignItems:
+                        "center",
                     mb: 3
                 }}
             >
@@ -98,6 +119,9 @@ export default function InvestmentPage() {
 
                 <Button
                     variant="contained"
+                    onClick={() =>
+                        setOpen(true)
+                    }
                 >
                     Add Investment
                 </Button>
@@ -105,15 +129,29 @@ export default function InvestmentPage() {
             </Box>
 
             <DataTable
-                columns={
-                    columns
-                }
-                rows={
-                    investments
-                }
+                columns={columns}
+                rows={investments}
             />
 
-        </AppLayout>
+            <FormDialog
+                open={open}
+                title="Add Investment"
+                onClose={() =>
+                    setOpen(false)
+                }
+                onSave={
+                    handleSubmit(
+                        handleCreate
+                    )
+                }
+            >
 
+                <InvestmentForm
+                    register={register}
+                />
+
+            </FormDialog>
+
+        </AppLayout>
     );
 }

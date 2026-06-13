@@ -85,3 +85,13 @@ export async function logoutApi() {
         "/api/users/logout"
     );
 }
+
+export async function refreshTokenApi() {
+
+    const response =
+        await api.post(
+            "/api/users/refresh-token"
+        );
+
+    return response.data;
+}
